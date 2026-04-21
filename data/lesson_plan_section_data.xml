@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="section_competencias_fundamentales" model="lesson.plan.section">
+        <field name="name">Competencias Fundamentales</field>
+        <field name="code">competencias_fundamentales</field>
+        <field name="sequence">10</field>
+        <field name="description">Competencias transversales del currículo MINERD que se desarrollan en la clase.</field>
+        <field name="prompt_hint">Lista las Competencias Fundamentales del currículo dominicano (Ética y Ciudadana, Comunicativa, Pensamiento Lógico-Creativo-Crítico, Resolución de Problemas, Científica y Tecnológica, Ambiental y de la Salud, Desarrollo Personal y Espiritual) que se trabajarán en esta clase, indicando brevemente cómo se evidencian en las actividades.</field>
+    </record>
+    <record id="section_competencias_especificas" model="lesson.plan.section">
+        <field name="name">Competencias Específicas</field>
+        <field name="code">competencias_especificas</field>
+        <field name="sequence">20</field>
+        <field name="description">Competencias propias del área o materia que se abordan.</field>
+        <field name="prompt_hint">Redacta 2 a 4 competencias específicas del área/materia alineadas al tema de la clase, usando la redacción típica del currículo MINERD (verbo de acción + contenido + finalidad).</field>
+    </record>
+    <record id="section_indicadores_logro" model="lesson.plan.section">
+        <field name="name">Indicadores de Logro</field>
+        <field name="code">indicadores_logro</field>
+        <field name="sequence">30</field>
+        <field name="description">Indicadores observables que evidencian el aprendizaje.</field>
+        <field name="prompt_hint">Lista 3 a 5 indicadores de logro observables y medibles, redactados en tercera persona del singular (ej: "Identifica...", "Analiza...", "Resuelve...").</field>
+    </record>
+    <record id="section_contenidos_conceptuales" model="lesson.plan.section">
+        <field name="name">Contenidos Conceptuales</field>
+        <field name="code">contenidos_conceptuales</field>
+        <field name="sequence">40</field>
+        <field name="description">Saberes teóricos (hechos, conceptos, principios).</field>
+        <field name="prompt_hint">Enumera los contenidos conceptuales (saber) que se abordarán: definiciones, conceptos clave, principios, fórmulas o hechos relevantes al tema.</field>
+    </record>
+    <record id="section_contenidos_procedimentales" model="lesson.plan.section">
+        <field name="name">Contenidos Procedimentales</field>
+        <field name="code">contenidos_procedimentales</field>
+        <field name="sequence">50</field>
+        <field name="description">Saber hacer: habilidades, técnicas, procedimientos.</field>
+        <field name="prompt_hint">Enumera los contenidos procedimentales (saber hacer): técnicas, habilidades, procedimientos, estrategias que los estudiantes pondrán en práctica.</field>
+    </record>
+    <record id="section_contenidos_actitudinales" model="lesson.plan.section">
+        <field name="name">Contenidos Actitudinales</field>
+        <field name="code">contenidos_actitudinales</field>
+        <field name="sequence">60</field>
+        <field name="description">Saber ser: valores, actitudes, normas.</field>
+        <field name="prompt_hint">Enumera los contenidos actitudinales (saber ser): valores, actitudes y normas que se promoverán durante la clase.</field>
+    </record>
+    <record id="section_actividades_inicio" model="lesson.plan.section">
+        <field name="name">Actividades de Inicio</field>
+        <field name="code">act_inicio</field>
+        <field name="sequence">70</field>
+        <field name="description">Motivación, exploración de saberes previos.</field>
+        <field name="prompt_hint">Describe de forma detallada las actividades de inicio: saludo, rutina, exploración de saberes previos, motivación y presentación del tema. Incluye tiempo estimado (aprox. 15-20% de la duración total).</field>
+    </record>
+    <record id="section_actividades_desarrollo" model="lesson.plan.section">
+        <field name="name">Actividades de Desarrollo</field>
+        <field name="code">act_desarrollo</field>
+        <field name="sequence">80</field>
+        <field name="description">Construcción del nuevo aprendizaje.</field>
+        <field name="prompt_hint">Describe paso a paso las actividades de desarrollo donde se construye el nuevo aprendizaje. Combina explicación del docente, trabajo individual/grupal y prácticas activas. Indica tiempo estimado (aprox. 60% de la duración total).</field>
+    </record>
+    <record id="section_actividades_cierre" model="lesson.plan.section">
+        <field name="name">Actividades de Cierre</field>
+        <field name="code">act_cierre</field>
+        <field name="sequence">90</field>
+        <field name="description">Consolidación, retroalimentación, síntesis.</field>
+        <field name="prompt_hint">Describe las actividades de cierre: síntesis del aprendizaje, retroalimentación, autoevaluación o preguntas finales. Indica tiempo estimado (aprox. 15-20% de la duración total).</field>
+    </record>
+    <record id="section_recursos" model="lesson.plan.section">
+        <field name="name">Recursos y Materiales</field>
+        <field name="code">recursos</field>
+        <field name="sequence">100</field>
+        <field name="description">Materiales didácticos y recursos tecnológicos.</field>
+        <field name="prompt_hint">Lista los recursos necesarios: materiales impresos, tecnológicos, audiovisuales, manipulativos, mobiliario o espacios. Diferencia entre recursos del docente y de los estudiantes.</field>
+    </record>
+    <record id="section_evaluacion" model="lesson.plan.section">
+        <field name="name">Evaluación</field>
+        <field name="code">evaluacion</field>
+        <field name="sequence">110</field>
+        <field name="description">Estrategias e instrumentos de evaluación.</field>
+        <field name="prompt_hint">Propón estrategias de evaluación diagnóstica, formativa y sumativa alineadas a los indicadores de logro. Incluye instrumentos concretos (lista de cotejo, rúbrica, observación, pregunta oral, prueba escrita) y criterios.</field>
+    </record>
+    <record id="section_tarea" model="lesson.plan.section">
+        <field name="name">Tarea / Asignación</field>
+        <field name="code">tarea</field>
+        <field name="sequence">120</field>
+        <field name="description">Actividad para el hogar o próxima sesión.</field>
+        <field name="prompt_hint">Propone una tarea breve y significativa que refuerce el aprendizaje. Indica el objetivo, instrucciones claras y el criterio de entrega. Evita tareas excesivamente largas.</field>
+        <field name="default_included">False</field>
+    </record>
+    <record id="section_adecuaciones" model="lesson.plan.section">
+        <field name="name">Adecuaciones Curriculares</field>
+        <field name="code">adecuaciones</field>
+        <field name="sequence">130</field>
+        <field name="description">Adaptaciones para atender a la diversidad.</field>
+        <field name="prompt_hint">Sugiere adecuaciones curriculares y estrategias de atención a la diversidad para estudiantes con necesidades específicas de apoyo educativo (ritmos de aprendizaje, discapacidad, altas capacidades).</field>
+        <field name="default_included">False</field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lesson_plan_generate_wizard_form" model="ir.ui.view">
+        <field name="name">lesson.plan.generate.wizard.form</field>
+        <field name="model">lesson.plan.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar plan con IA">
+                <sheet>
+                    <group>
+                        <field name="plan_id" readonly="1"/>
+                        <field name="template_id" options="{'no_create': True}"/>
+                        <field name="overwrite_existing"/>
+                    </group>
+                    <group string="Secciones a generar">
+                        <field name="section_ids" widget="many2many_checkboxes" nolabel="1"/>
+                    </group>
+                    <group string="Instrucciones adicionales (opcional)">
+                        <field name="extra_instructions" nolabel="1"
+                               placeholder="Ej: enfocar en el respeto a los símbolos patrios, adaptar para estudiantes con dislexia..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_generate" type="object"
+                            string="Generar" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lesson_plan_template_form" model="ir.ui.view">
+        <field name="name">lesson.plan.template.form</field>
+        <field name="model">lesson.plan.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej: Clase de Matemática 5to - 45 min"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="subject_id" options="{'no_create': True}"/>
+                            <field name="level_id" options="{'no_create': True}"/>
+                            <field name="grade"/>
+                            <field name="duration"/>
+                        </group>
+                        <group>
+                            <field name="user_id" options="{'no_create': True}"/>
+                            <field name="shared"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Secciones incluidas">
+                        <field name="section_ids" widget="many2many_tags"
+                               options="{'no_create': True}" nolabel="1"/>
+                    </group>
+                    <group string="Instrucciones adicionales para la IA">
+                        <field name="prompt_extra" nolabel="1"
+                               placeholder="Ej: Adaptar siempre a estudiantes con dificultades de lectura, usar ejemplos del contexto dominicano..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lesson_plan_template_list" model="ir.ui.view">
+        <field name="name">lesson.plan.template.list</field>
+        <field name="model">lesson.plan.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="subject_id"/>
+                <field name="level_id"/>
+                <field name="grade"/>
+                <field name="duration"/>
+                <field name="user_id"/>
+                <field name="shared" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lesson_plan_template" model="ir.actions.act_window">
+        <field name="name">Plantillas</field>
+        <field name="res_model">lesson.plan.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('user_id', '=', uid), ('shared', '=', True)]</field>
+    </record>
+</odoo>

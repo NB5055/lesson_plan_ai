@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lesson_plan_form" model="ir.ui.view">
+        <field name="name">lesson.plan.form</field>
+        <field name="model">lesson.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan de Clase">
+                <header>
+                    <button name="action_open_generate_wizard" type="object"
+                            string="Generar con IA" class="oe_highlight"
+                            invisible="state == 'validated' or plan_type == 'unit'"/>
+                    <button name="action_generate_unit_phases" type="object"
+                            string="Generar Unidad con IA" class="oe_highlight"
+                            invisible="state == 'validated' or plan_type != 'unit'"/>
+                    <button name="action_distribute_sessions" type="object"
+                            string="Distribuir en sesiones" class="btn-secondary"
+                            invisible="state == 'validated' or session_count &lt; 1"
+                            confirm="Esto reemplazará cualquier sesión existente. ¿Continuar?"/>
+                    <button name="action_print_report" type="object"
+                            string="Imprimir PDF" class="btn-secondary"
+                            invisible="state == 'draft'"/>
+                    <button name="action_print_sessions" type="object"
+                            string="Imprimir planes de clase" class="btn-secondary"
+                            invisible="session_count &lt; 1"/>
+                    <button name="action_save_as_template" type="object"
+                            string="Guardar como plantilla" class="btn-secondary"
+                            invisible="state == 'draft'"/>
+                    <button name="action_validate" type="object"
+                            string="Validar" class="oe_highlight"
+                            invisible="state != 'generated'"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Volver a borrador"
+                            invisible="state != 'validated'"/>
+                    <button name="action_fix_encoding" type="object"
+                            string="Reparar codificación" class="btn-secondary"
+                            help="Repara texto pegado con mal encoding (bÃ¡sico → básico)."/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,generated,validated"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej: Las fracciones en la vida cotidiana"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="plan_type" widget="radio" options="{'horizontal': true}"/>
+                            <field name="subject_id" options="{'no_create': True}"
+                                   invisible="plan_type == 'unit'"
+                                   required="plan_type == 'session'"/>
+                            <field name="subject_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="plan_type != 'unit'"/>
+                            <field name="level_id" options="{'no_create': True}"/>
+                            <field name="grade" placeholder="Ej: 5to (o '5to y 6to')"/>
+                            <field name="duration" string="Duración por clase (min)"/>
+                        </group>
+                        <group>
+                            <field name="teacher_id" options="{'no_create': True}"
+                                   invisible="plan_type == 'unit'"/>
+                            <field name="teacher_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="plan_type != 'unit'"/>
+                            <field name="modality_id" options="{'no_create': True}"
+                                   invisible="plan_type != 'unit'"/>
+                            <field name="mention_id" options="{'no_create': True}"
+                                   invisible="plan_type != 'unit' or not modality_id"/>
+                            <field name="methodology_id" options="{'no_create': True}"
+                                   invisible="plan_type != 'unit'"/>
+                            <field name="template_id" options="{'no_create': True}"
+                                   invisible="plan_type == 'unit'"/>
+                        </group>
+                    </group>
+                    <group string="Calendario">
+                        <group>
+                            <field name="date" string="Fecha de inicio"/>
+                            <field name="duration_weeks" string="Cantidad de semanas"/>
+                            <field name="date_end" readonly="1"/>
+                            <field name="session_count" readonly="1"/>
+                        </group>
+                        <group string="Días de la semana">
+                            <label for="weekday_mon" string="Días"/>
+                            <div>
+                                <field name="weekday_mon" class="oe_inline"/> Lun
+                                <field name="weekday_tue" class="oe_inline"/> Mar
+                                <field name="weekday_wed" class="oe_inline"/> Mié
+                                <field name="weekday_thu" class="oe_inline"/> Jue
+                                <field name="weekday_fri" class="oe_inline"/> Vie
+                                <field name="weekday_sat" class="oe_inline"/> Sáb
+                                <field name="weekday_sun" class="oe_inline"/> Dom
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Tema a desarrollar">
+                        <field name="topic" nolabel="1" placeholder="Describe brevemente el tema, contenido o situación de aprendizaje que se abordará en la clase..."/>
+                    </group>
+                    <notebook>
+                        <page string="Elementos de la Unidad" name="unit_elements"
+                              invisible="plan_type != 'unit'">
+                            <group>
+                                <group string="Producto final / Evidencia">
+                                    <field name="final_product" nolabel="1"
+                                           placeholder="Ej: Museo de las etnias, Cortometraje documental..."/>
+                                </group>
+                                <group string="Pregunta desafiante">
+                                    <field name="challenge_question" nolabel="1"
+                                           placeholder="Ej: ¿Qué efectos positivos y negativos tienen las redes sociales?"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Problema a resolver">
+                                    <field name="problem_to_solve" nolabel="1"/>
+                                </group>
+                                <group string="RAE (Resultados de Aprendizaje Esperados)">
+                                    <field name="rae" nolabel="1"/>
+                                </group>
+                            </group>
+                            <group string="Elementos de competencia (por área)">
+                                <field name="competence_elements" nolabel="1"
+                                       placeholder="Ej: (Teatro) Capacita al estudiante en el estudio de los elementos básicos..."/>
+                            </group>
+                        </page>
+                        <page string="Fases del ABP" name="phases"
+                              invisible="plan_type != 'unit'">
+                            <field name="phase_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="duration_text"/>
+                                    <field name="generated_at" optional="show"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="sequence"/>
+                                                <field name="name"/>
+                                                <field name="duration_text"/>
+                                            </group>
+                                            <group>
+                                                <field name="generated_at" readonly="1"/>
+                                            </group>
+                                        </group>
+                                        <group string="Competencias específicas (Laborales/Profesionales)">
+                                            <field name="specific_competencies" nolabel="1"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Actividades"><field name="activities_html"/></page>
+                                            <page string="Integración STEAM"><field name="steam_integration_html"/></page>
+                                            <page string="Rol del docente"><field name="teacher_role_html"/></page>
+                                            <page string="Rol del estudiante"><field name="student_role_html"/></page>
+                                            <page string="Recursos"><field name="resources_html"/></page>
+                                            <page string="Evaluación"><field name="evaluation_methods_html"/></page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Contenidos curriculares" name="curricular_contents">
+                            <group>
+                                <group string="Conceptuales (saber)">
+                                    <field name="content_conceptual" nolabel="1"
+                                           placeholder="Enumera los conceptos, definiciones, principios o hechos clave..."/>
+                                </group>
+                                <group string="Procedimentales (saber hacer)">
+                                    <field name="content_procedural" nolabel="1"
+                                           placeholder="Enumera las técnicas, habilidades o procedimientos que los estudiantes aplicarán..."/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Actitudinales (saber ser)">
+                                    <field name="content_attitudinal" nolabel="1"
+                                           placeholder="Enumera los valores, actitudes y normas que se promoverán..."/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Secciones del plan" name="sections">
+                            <field name="section_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="section_id" options="{'no_create': True}"/>
+                                    <field name="is_included"/>
+                                    <field name="generated_at" readonly="1"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="section_id" options="{'no_create': True}"/>
+                                            <field name="is_included"/>
+                                            <field name="generated_at" readonly="1"/>
+                                        </group>
+                                        <field name="content_html"/>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Sesiones" name="sessions_tab">
+                            <field name="session_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="date"/>
+                                    <field name="title"/>
+                                    <field name="generated_at" optional="show"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="sequence"/>
+                                                <field name="date"/>
+                                                <field name="title"/>
+                                            </group>
+                                            <group>
+                                                <field name="generated_at" readonly="1"/>
+                                            </group>
+                                        </group>
+                                        <group string="Objetivo específico">
+                                            <field name="objective" nolabel="1"/>
+                                        </group>
+                                        <notebook>
+                                            <page string="Inicio" name="sess_inicio">
+                                                <group>
+                                                    <group string="Actividades del docente">
+                                                        <field name="inicio_teacher_html" nolabel="1"/>
+                                                    </group>
+                                                    <group string="Actividades del estudiante">
+                                                        <field name="inicio_student_html" nolabel="1"/>
+                                                    </group>
+                                                </group>
+                                            </page>
+                                            <page string="Desarrollo" name="sess_desarrollo">
+                                                <group>
+                                                    <group string="Actividades del docente">
+                                                        <field name="desarrollo_teacher_html" nolabel="1"/>
+                                                    </group>
+                                                    <group string="Actividades del estudiante">
+                                                        <field name="desarrollo_student_html" nolabel="1"/>
+                                                    </group>
+                                                </group>
+                                            </page>
+                                            <page string="Cierre" name="sess_cierre">
+                                                <group>
+                                                    <group string="Actividades del docente">
+                                                        <field name="cierre_teacher_html" nolabel="1"/>
+                                                    </group>
+                                                    <group string="Actividades del estudiante">
+                                                        <field name="cierre_student_html" nolabel="1"/>
+                                                    </group>
+                                                </group>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Notas" name="notes">
+                            <field name="notes"/>
+                        </page>
+                        <page string="Bitácora" name="log" groups="lesson_plan_ai.group_lesson_plan_coordinator">
+                            <field name="generation_log" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lesson_plan_list" model="ir.ui.view">
+        <field name="name">lesson.plan.list</field>
+        <field name="model">lesson.plan</field>
+        <field name="arch" type="xml">
+            <list string="Planes de Clase">
+                <field name="date"/>
+                <field name="date_end" optional="hide"/>
+                <field name="name"/>
+                <field name="subject_id"/>
+                <field name="level_id"/>
+                <field name="grade"/>
+                <field name="duration"/>
+                <field name="session_count" optional="show"/>
+                <field name="teacher_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'generated'"
+                       decoration-success="state == 'validated'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lesson_plan_kanban" model="ir.ui.view">
+        <field name="name">lesson.plan.kanban</field>
+        <field name="model">lesson.plan</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="subject_id"/>
+                <field name="level_id"/>
+                <field name="grade"/>
+                <field name="date"/>
+                <field name="teacher_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card">
+                            <strong><field name="name"/></strong>
+                            <div><field name="subject_id"/> · <field name="level_id"/> <field name="grade"/></div>
+                            <div class="text-muted"><field name="date"/> — <field name="teacher_id"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_lesson_plan_search" model="ir.ui.view">
+        <field name="name">lesson.plan.search</field>
+        <field name="model">lesson.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="topic"/>
+                <field name="subject_id"/>
+                <field name="level_id"/>
+                <field name="teacher_id"/>
+                <filter string="Mis planes" name="my_plans"
+                        domain="[('teacher_id', '=', uid)]"/>
+                <filter string="Borrador" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Generados" name="generated" domain="[('state', '=', 'generated')]"/>
+                <filter string="Validados" name="validated" domain="[('state', '=', 'validated')]"/>
+                <group name="group_by">
+                    <filter string="Materia" name="group_subject" context="{'group_by': 'subject_id'}"/>
+                    <filter string="Nivel" name="group_level" context="{'group_by': 'level_id'}"/>
+                    <filter string="Profesor" name="group_teacher" context="{'group_by': 'teacher_id'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lesson_plan" model="ir.actions.act_window">
+        <field name="name">Planes de Clase</field>
+        <field name="res_model">lesson.plan</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{"search_default_my_plans": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primer plan de clase.</p>
+            <p>Introduce los datos básicos y deja que la IA arme el plan por ti.</p>
+        </field>
+    </record>
+</odoo>

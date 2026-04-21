@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_lesson_plan" model="ir.actions.report">
+        <field name="name">Plan de Clase (Sesión)</field>
+        <field name="model">lesson.plan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lesson_plan_ai.report_lesson_plan_document</field>
+        <field name="report_file">lesson_plan_ai.report_lesson_plan_document</field>
+        <field name="binding_model_id" ref="model_lesson_plan"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_lesson_plan_unit" model="ir.actions.report">
+        <field name="name">Plan de Clase (Unidad / ABP)</field>
+        <field name="model">lesson.plan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lesson_plan_ai.report_lesson_plan_unit_document</field>
+        <field name="report_file">lesson_plan_ai.report_lesson_plan_unit_document</field>
+        <field name="paperformat_id" ref="paperformat_lesson_plan_unit"/>
+    </record>
+
+    <record id="action_report_lesson_plan_sessions" model="ir.actions.report">
+        <field name="name">Planes de clases individuales</field>
+        <field name="model">lesson.plan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lesson_plan_ai.report_lesson_plan_sessions_document</field>
+        <field name="report_file">lesson_plan_ai.report_lesson_plan_sessions_document</field>
+    </record>
+
+    <record id="action_report_lesson_plan_session_single" model="ir.actions.report">
+        <field name="name">Plan de clase (sesión)</field>
+        <field name="model">lesson.plan.session</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lesson_plan_ai.report_lesson_plan_session_single_document</field>
+        <field name="report_file">lesson_plan_ai.report_lesson_plan_session_single_document</field>
+        <field name="binding_model_id" ref="model_lesson_plan_session"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

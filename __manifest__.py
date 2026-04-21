@@ -1,0 +1,38 @@
+{
+    "name": "Planes de Clase con IA",
+    "summary": """
+        Generación de planes de clase completos con Claude AI,
+        alineados al currículo del MINERD (Rep. Dominicana).""",
+    "author": "Indexa",
+    "category": "Education",
+    "license": "LGPL-3",
+    "version": "19.0.1.0.0",
+    "depends": [
+        "base",
+        "mail",
+    ],
+    "external_dependencies": {
+        "python": [],
+    },
+    "data": [
+        "security/res_groups.xml",
+        "security/ir.model.access.csv",
+        "security/ir_rule.xml",
+        "data/lesson_plan_level_data.xml",
+        "data/lesson_plan_subject_data.xml",
+        "data/lesson_plan_section_data.xml",
+        "data/lesson_plan_modality_data.xml",
+        "data/lesson_plan_methodology_data.xml",
+        "wizard/lesson_plan_generate_wizard_views.xml",
+        "views/lesson_plan_config_views.xml",
+        "views/lesson_plan_template_views.xml",
+        "views/lesson_plan_views.xml",
+        "views/menus.xml",
+        "views/res_config_settings_views.xml",
+        "report/lesson_plan_paperformat.xml",
+        "report/lesson_plan_report.xml",
+        "report/lesson_plan_report_template.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lesson_plan_rule_teacher_own" model="ir.rule">
+        <field name="name">Profesor: solo sus propios planes</field>
+        <field name="model_id" ref="model_lesson_plan"/>
+        <field name="domain_force">[('teacher_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lesson_plan_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="lesson_plan_rule_coordinator_all" model="ir.rule">
+        <field name="name">Coordinador: todos los planes</field>
+        <field name="model_id" ref="model_lesson_plan"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lesson_plan_coordinator'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

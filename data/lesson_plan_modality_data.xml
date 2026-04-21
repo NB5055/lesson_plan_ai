@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =================== MODALIDADES =================== -->
+    <record id="modality_academica" model="lesson.plan.modality">
+        <field name="name">Académica</field>
+        <field name="code">academica</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="modality_artes" model="lesson.plan.modality">
+        <field name="name">Artes</field>
+        <field name="code">artes</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="modality_tecnico_profesional" model="lesson.plan.modality">
+        <field name="name">Técnico-Profesional</field>
+        <field name="code">tp</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- =================== MENCIONES DE ARTES (Ord. 22-2017) =================== -->
+    <record id="mention_artes_visuales" model="lesson.plan.mention">
+        <field name="name">Artes Visuales</field>
+        <field name="code">artes_visuales</field>
+        <field name="modality_id" ref="modality_artes"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="mention_artes_musica" model="lesson.plan.mention">
+        <field name="name">Música</field>
+        <field name="code">artes_musica</field>
+        <field name="modality_id" ref="modality_artes"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="mention_artes_danza" model="lesson.plan.mention">
+        <field name="name">Danza</field>
+        <field name="code">artes_danza</field>
+        <field name="modality_id" ref="modality_artes"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="mention_artes_teatro" model="lesson.plan.mention">
+        <field name="name">Artes Escénicas (Teatro)</field>
+        <field name="code">artes_teatro</field>
+        <field name="modality_id" ref="modality_artes"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- =================== FAMILIAS TÉCNICO-PROFESIONAL =================== -->
+    <record id="mention_tp_admin_comercio" model="lesson.plan.mention">
+        <field name="name">Administración y Comercio</field>
+        <field name="code">tp_admin_comercio</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="mention_tp_contabilidad" model="lesson.plan.mention">
+        <field name="name">Contabilidad</field>
+        <field name="code">tp_contabilidad</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">15</field>
+    </record>
+    <record id="mention_tp_informatica" model="lesson.plan.mention">
+        <field name="name">Informática y Comunicación</field>
+        <field name="code">tp_informatica</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="mention_tp_electricidad" model="lesson.plan.mention">
+        <field name="name">Electricidad y Electrónica</field>
+        <field name="code">tp_electricidad</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="mention_tp_hosteleria" model="lesson.plan.mention">
+        <field name="name">Hostelería y Turismo</field>
+        <field name="code">tp_hosteleria</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="mention_tp_agropecuaria" model="lesson.plan.mention">
+        <field name="name">Agropecuaria</field>
+        <field name="code">tp_agropecuaria</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="mention_tp_salud" model="lesson.plan.mention">
+        <field name="name">Salud y Servicios Sociales</field>
+        <field name="code">tp_salud</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">60</field>
+    </record>
+    <record id="mention_tp_construccion" model="lesson.plan.mention">
+        <field name="name">Construcción Civil y Madera</field>
+        <field name="code">tp_construccion</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">70</field>
+    </record>
+    <record id="mention_tp_mecanica" model="lesson.plan.mention">
+        <field name="name">Mecánica Industrial y de Vehículos</field>
+        <field name="code">tp_mecanica</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">80</field>
+    </record>
+    <record id="mention_tp_artes_graficas" model="lesson.plan.mention">
+        <field name="name">Artes Gráficas</field>
+        <field name="code">tp_artes_graficas</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">90</field>
+    </record>
+    <record id="mention_tp_imagen_personal" model="lesson.plan.mention">
+        <field name="name">Imagen Personal</field>
+        <field name="code">tp_imagen_personal</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">100</field>
+    </record>
+    <record id="mention_tp_textil" model="lesson.plan.mention">
+        <field name="name">Textil, Confección y Piel</field>
+        <field name="code">tp_textil</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">110</field>
+    </record>
+    <record id="mention_tp_quimica" model="lesson.plan.mention">
+        <field name="name">Química</field>
+        <field name="code">tp_quimica</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">120</field>
+    </record>
+    <record id="mention_tp_alimentaria" model="lesson.plan.mention">
+        <field name="name">Industria Alimentaria</field>
+        <field name="code">tp_alimentaria</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">130</field>
+    </record>
+    <record id="mention_tp_maritimo" model="lesson.plan.mention">
+        <field name="name">Marítimo-Pesquera</field>
+        <field name="code">tp_maritimo</field>
+        <field name="modality_id" ref="modality_tecnico_profesional"/>
+        <field name="sequence">140</field>
+    </record>
+</odoo>

@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reporte Modo Sesión (portrait) -->
+    <template id="report_lesson_plan_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="mt-3 mb-0" t-esc="doc.name"/>
+                        <p class="text-muted mb-3">
+                            <t t-if="doc.subject_id"><span t-field="doc.subject_id"/> · </t>
+                            <t t-if="doc.level_id"><span t-field="doc.level_id"/></t>
+                            <t t-if="doc.grade"> <span t-field="doc.grade"/></t>
+                        </p>
+                        <table class="table table-sm mb-4">
+                            <tr>
+                                <td><strong>Profesor:</strong></td>
+                                <td><span t-field="doc.teacher_id"/></td>
+                                <td><strong>Duración:</strong></td>
+                                <td><span t-esc="doc.duration"/> min</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Inicio:</strong></td>
+                                <td><span t-field="doc.date"/></td>
+                                <td><strong>Cierre:</strong></td>
+                                <td><span t-field="doc.date_end"/></td>
+                            </tr>
+                            <tr t-if="doc.session_count">
+                                <td><strong>Días:</strong></td>
+                                <td>
+                                    <t t-set="days" t-value="[]"/>
+                                    <t t-if="doc.weekday_mon"><t t-set="days" t-value="days + ['Lun']"/></t>
+                                    <t t-if="doc.weekday_tue"><t t-set="days" t-value="days + ['Mar']"/></t>
+                                    <t t-if="doc.weekday_wed"><t t-set="days" t-value="days + ['Mié']"/></t>
+                                    <t t-if="doc.weekday_thu"><t t-set="days" t-value="days + ['Jue']"/></t>
+                                    <t t-if="doc.weekday_fri"><t t-set="days" t-value="days + ['Vie']"/></t>
+                                    <t t-if="doc.weekday_sat"><t t-set="days" t-value="days + ['Sáb']"/></t>
+                                    <t t-if="doc.weekday_sun"><t t-set="days" t-value="days + ['Dom']"/></t>
+                                    <span t-esc="', '.join(days) or '—'"/>
+                                </td>
+                                <td><strong>Cantidad de clases:</strong></td>
+                                <td><span t-esc="doc.session_count"/></td>
+                            </tr>
+                        </table>
+
+                        <div t-if="doc.topic" class="mb-4">
+                            <h4>Tema</h4>
+                            <p t-esc="doc.topic"/>
+                        </div>
+
+                        <t t-foreach="doc.section_line_ids.sorted('sequence').filtered('is_included')" t-as="line">
+                            <div class="mb-4" style="page-break-inside: avoid;">
+                                <h4 class="mb-2"><span t-field="line.section_id"/></h4>
+                                <div t-field="line.content_html"/>
+                            </div>
+                        </t>
+
+                        <div t-if="doc.session_ids" class="mt-4">
+                            <h3>Distribución por sesiones</h3>
+                            <t t-foreach="doc.session_ids.sorted('sequence')" t-as="s">
+                                <div class="mb-4" style="page-break-inside: avoid; border-top: 1px solid #ccc; padding-top: 8px;">
+                                    <h4>
+                                        Sesión <span t-esc="s.sequence"/> — <span t-field="s.date"/>
+                                        <t t-if="s.title"> · <span t-esc="s.title"/></t>
+                                    </h4>
+                                    <p t-if="s.objective"><strong>Objetivo:</strong> <span t-esc="s.objective"/></p>
+                                    <table class="table table-bordered table-sm mt-2">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 15%;">Momento</th>
+                                                <th style="width: 42.5%;">Actividades del docente</th>
+                                                <th style="width: 42.5%;">Actividades del estudiante</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-if="s.inicio_teacher_html or s.inicio_student_html">
+                                                <td><strong>Inicio</strong></td>
+                                                <td><div t-field="s.inicio_teacher_html"/></td>
+                                                <td><div t-field="s.inicio_student_html"/></td>
+                                            </tr>
+                                            <tr t-if="s.desarrollo_teacher_html or s.desarrollo_student_html">
+                                                <td><strong>Desarrollo</strong></td>
+                                                <td><div t-field="s.desarrollo_teacher_html"/></td>
+                                                <td><div t-field="s.desarrollo_student_html"/></td>
+                                            </tr>
+                                            <tr t-if="s.cierre_teacher_html or s.cierre_student_html">
+                                                <td><strong>Cierre</strong></td>
+                                                <td><div t-field="s.cierre_teacher_html"/></td>
+                                                <td><div t-field="s.cierre_student_html"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                        </div>
+
+                        <div t-if="doc.notes" class="mt-4">
+                            <h4>Notas del profesor</h4>
+                            <div t-field="doc.notes"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Sub-template: bloque detallado de UNA sesión -->
+    <template id="report_lesson_plan_session_block">
+        <style>
+            .ss-block { font-family: Helvetica, Arial, sans-serif; color: #000; font-size: 11px; line-height: 1.4; }
+            .ss-title { border-bottom: 2px solid #2e5aa0; padding-bottom: 4px; margin-bottom: 8px; }
+            .ss-title h3 { margin: 0; color: #1a3a70; font-size: 15px; }
+            .ss-meta { color: #444; font-size: 10px; margin-top: 2px; }
+            .ss-obj { background-color: #f3f7fc; border-left: 3px solid #2e5aa0; padding: 6px 10px; margin: 8px 0 10px 0; }
+            .ss-table { width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed; }
+            .ss-table th, .ss-table td { border: 1px solid #2e5aa0; padding: 6px 8px; vertical-align: top; }
+            .ss-table thead th { background-color: #cfe0f5; font-weight: bold; text-align: center; }
+            .ss-table tbody tr td:first-child { background-color: #eaf1fa; font-weight: bold; width: 14%; color: #1a3a70; }
+            .ss-table tbody tr td { background-color: #ffffff; }
+            .ss-table p { margin: 0 0 4px 0; }
+            .ss-table p:last-child { margin-bottom: 0; }
+            .ss-table ul { padding-left: 14px; margin: 2px 0; }
+        </style>
+        <div class="ss-block">
+            <div class="ss-title">
+                <h3>
+                    Clase N° <span t-esc="s.sequence"/>
+                    <t t-if="s.title"> — <span t-esc="s.title"/></t>
+                </h3>
+                <div class="ss-meta">
+                    <strong>Fecha:</strong> <span t-field="s.date"/>
+                    <t t-if="s.phase_id"> · <strong>Fase:</strong> <span t-esc="s.phase_id.name"/></t>
+                    <t t-if="s.plan_id.subject_id"> · <strong>Materia:</strong> <span t-esc="s.plan_id.subject_id.name"/></t>
+                    <t t-elif="s.plan_id.subject_ids"> · <strong>Asignatura(s):</strong> <span t-esc="', '.join(s.plan_id.subject_ids.mapped('name'))"/></t>
+                    <t t-if="s.plan_id.grade"> · <strong>Grado:</strong> <span t-esc="s.plan_id.grade"/></t>
+                    <t t-if="s.plan_id.duration"> · <strong>Duración:</strong> <span t-esc="s.plan_id.duration"/> min</t>
+                </div>
+            </div>
+            <div t-if="s.objective" class="ss-obj">
+                <strong>Objetivo:</strong> <span t-esc="s.objective"/>
+            </div>
+            <table class="ss-table">
+                <thead>
+                    <tr>
+                        <th style="width: 14%;">Momento</th>
+                        <th style="width: 43%;">Actividades del docente</th>
+                        <th style="width: 43%;">Actividades del estudiante</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Inicio</td>
+                        <td>
+                            <t t-if="s.inicio_teacher_html"><div t-field="s.inicio_teacher_html"/></t>
+                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                        </td>
+                        <td>
+                            <t t-if="s.inicio_student_html"><div t-field="s.inicio_student_html"/></t>
+                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Desarrollo</td>
+                        <td>
+                            <t t-if="s.desarrollo_teacher_html"><div t-field="s.desarrollo_teacher_html"/></t>
+                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                        </td>
+                        <td>
+                            <t t-if="s.desarrollo_student_html"><div t-field="s.desarrollo_student_html"/></t>
+                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Cierre</td>
+                        <td>
+                            <t t-if="s.cierre_teacher_html"><div t-field="s.cierre_teacher_html"/></t>
+                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                        </td>
+                        <td>
+                            <t t-if="s.cierre_student_html"><div t-field="s.cierre_student_html"/></t>
+                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Reporte: todas las sesiones de un plan -->
+    <template id="report_lesson_plan_sessions_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-foreach="doc.session_ids.sorted('sequence')" t-as="s">
+                    <div class="page" style="page-break-after: always;">
+                        <t t-call="lesson_plan_ai.report_lesson_plan_session_block"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Reporte: una sola sesión -->
+    <template id="report_lesson_plan_session_single_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="s">
+                <div class="page">
+                    <t t-call="lesson_plan_ai.report_lesson_plan_session_block"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Reporte Modo Unidad (A4 landscape, estilo MINERD, sin external_layout) -->
+    <template id="report_lesson_plan_unit_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="font-family: Helvetica, Arial, sans-serif; color: #000;">
+                        <style>
+                            .minerd-title {
+                                text-align: center;
+                                font-weight: bold;
+                                margin: 8px 0 4px 0;
+                                font-size: 13px;
+                                color: #000;
+                            }
+                            .minerd-subtitle {
+                                text-align: center;
+                                font-style: italic;
+                                color: #333;
+                                font-size: 10px;
+                                margin: 0;
+                                line-height: 1.35;
+                            }
+                            .minerd-info {
+                                font-size: 10px;
+                                margin: 10px 0 12px 0;
+                                line-height: 1.55;
+                                padding: 6px 8px;
+                                background-color: #ffffff;
+                                border: 1px solid #7a9cc7;
+                                color: #000;
+                            }
+                            .minerd-info strong { color: #000; margin-right: 4px; }
+                            .minerd-info div { margin-bottom: 2px; }
+                            table.minerd {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 9px;
+                                table-layout: fixed;
+                                line-height: 1.3;
+                                border: 1.5px solid #2e5aa0;
+                                color: #000;
+                            }
+                            table.minerd th, table.minerd td {
+                                border: 1px solid #2e5aa0;
+                                padding: 5px 6px;
+                                vertical-align: top;
+                                word-wrap: break-word;
+                                overflow-wrap: break-word;
+                                color: #000;
+                            }
+                            table.minerd thead th {
+                                background-color: #cfe0f5;
+                                color: #000 !important;
+                                font-weight: bold;
+                                text-align: center;
+                                font-size: 9.5px;
+                                line-height: 1.25;
+                                padding: 6px 4px;
+                            }
+                            table.minerd tbody tr td { background-color: #ffffff; }
+                            table.minerd .banner {
+                                background-color: #cfe0f5;
+                                color: #000 !important;
+                                text-align: center;
+                                font-weight: bold;
+                                font-size: 12px;
+                                letter-spacing: 1px;
+                                padding: 6px;
+                            }
+                            table.minerd p { margin: 0 0 4px 0; color: #000; }
+                            table.minerd p:last-child { margin-bottom: 0; }
+                            table.minerd ul {
+                                padding-left: 14px;
+                                margin: 2px 0 4px 0;
+                                color: #000;
+                            }
+                            table.minerd li {
+                                margin-bottom: 2px;
+                                line-height: 1.3;
+                                color: #000;
+                            }
+                            table.minerd strong { color: #000; font-weight: bold; }
+                            table.minerd h4 {
+                                font-size: 10px;
+                                font-weight: bold;
+                                margin: 0 0 3px 0;
+                                color: #000;
+                            }
+                            .empty-placeholder { color: #999; font-style: italic; }
+                            /* Fila de Fase: primera columna como etiqueta destacada (solo en la tabla de fases) */
+                            table.minerd.phases tbody tr td:first-child {
+                                background-color: #eaf1fa;
+                                font-weight: bold;
+                            }
+                        </style>
+
+                        <p class="minerd-subtitle">Viceministerio de Servicios Técnicos Pedagógicos</p>
+                        <p class="minerd-subtitle">Dirección de Educación Secundaria</p>
+                        <p class="minerd-subtitle">
+                            <t t-if="doc.modality_id">Departamento de Educación Secundaria Modalidad en <span t-esc="doc.modality_id.name"/></t>
+                        </p>
+                        <h4 class="minerd-title">
+                            ESQUEMA DE PLANIFICACIÓN
+                            <t t-if="doc.modality_id"> — MODALIDAD EN <span t-esc="doc.modality_id.name.upper()"/></t>
+                        </h4>
+
+                        <div class="minerd-info">
+                            <div>
+                                <strong>Centro Educativo:</strong>
+                                <span t-esc="doc.env['ir.config_parameter'].sudo().get_param('lesson_plan_ai.institution_name') or doc.env.company.name"/>
+                                <t t-if="doc.mention_id">, <strong>Mención:</strong> <span t-esc="doc.mention_id.name"/></t>
+                            </div>
+                            <div>
+                                <strong>Asignatura(s):</strong>
+                                <t t-set="subs" t-value="doc.subject_ids or doc.subject_id"/>
+                                <span t-esc="', '.join(subs.mapped('name')) if subs else ''"/>,
+                                <strong>Grado:</strong> <span t-esc="doc.grade or ''"/>
+                                <t t-if="doc.duration_weeks">, <strong>Duración:</strong> <span t-esc="doc.duration_weeks"/> semanas</t>
+                            </div>
+                            <div>
+                                <strong>Fecha de inicio:</strong> <span t-field="doc.date"/>
+                                <strong class="ms-2">Fecha de cierre:</strong> <span t-field="doc.date_end"/>
+                                <strong class="ms-2">Docente(s):</strong>
+                                <t t-set="teachers" t-value="doc.teacher_ids or doc.teacher_id"/>
+                                <span t-esc="', '.join(teachers.mapped('name')) if teachers else ''"/>
+                                <t t-if="doc.methodology_id"><strong class="ms-2">Metodología:</strong> <span t-esc="doc.methodology_id.name"/></t>
+                            </div>
+                            <div t-if="doc.final_product">
+                                <strong>Producto final / Evidencia:</strong> <span t-esc="doc.final_product"/>
+                            </div>
+                        </div>
+
+                        <!-- Tabla 1: ELEMENTOS DE LA UNIDAD -->
+                        <table class="minerd">
+                            <tr>
+                                <td colspan="6" class="banner">ELEMENTOS DE LA UNIDAD</td>
+                            </tr>
+                            <thead>
+                                <tr>
+                                    <th style="width: 16%;">Competencias Fundamentales</th>
+                                    <th style="width: 20%;">Contenidos</th>
+                                    <th style="width: 14%;">RAE</th>
+                                    <th style="width: 22%;">Elementos de competencia</th>
+                                    <th style="width: 14%;">Problema a resolver</th>
+                                    <th style="width: 14%;">Pregunta desafiante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <t t-set="comp_fund" t-value="doc.section_line_ids.filtered(lambda l: l.section_id.code == 'competencias_fundamentales' and l.is_included)"/>
+                                        <t t-if="comp_fund"><div t-field="comp_fund[0].content_html"/></t>
+                                        <span t-else="" class="empty-placeholder">—</span>
+                                    </td>
+                                    <td>
+                                        <p t-if="doc.content_conceptual"><strong>Conceptual:</strong> <span t-esc="doc.content_conceptual"/></p>
+                                        <p t-if="doc.content_procedural"><strong>Procedimental:</strong> <span t-esc="doc.content_procedural"/></p>
+                                        <p t-if="doc.content_attitudinal"><strong>Actitudinal:</strong> <span t-esc="doc.content_attitudinal"/></p>
+                                        <span t-if="not (doc.content_conceptual or doc.content_procedural or doc.content_attitudinal)" class="empty-placeholder">—</span>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.rae"><span t-esc="doc.rae"/></t>
+                                        <span t-else="" class="empty-placeholder">—</span>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.competence_elements"><span t-esc="doc.competence_elements"/></t>
+                                        <span t-else="" class="empty-placeholder">—</span>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.problem_to_solve"><span t-esc="doc.problem_to_solve"/></t>
+                                        <span t-else="" class="empty-placeholder">—</span>
+                                    </td>
+                                    <td>
+                                        <t t-if="doc.challenge_question"><span t-esc="doc.challenge_question"/></t>
+                                        <span t-else="" class="empty-placeholder">—</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Tabla 2: FASES DEL ABP -->
+                        <table class="minerd phases mt-2" style="margin-top: 10px;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%;">*Fases del ABP</th>
+                                    <th style="width: 7%;">Tiempo aproximado</th>
+                                    <th style="width: 12%;">Competencias específicas (Laborales Profesionales)</th>
+                                    <th style="width: 16%;">Actividades</th>
+                                    <th style="width: 13%;">Integración STEAM</th>
+                                    <th style="width: 10%;">Rol del Docente</th>
+                                    <th style="width: 10%;">Rol del estudiante</th>
+                                    <th style="width: 10%;">Recursos</th>
+                                    <th style="width: 12%;">Técnicas e Instrumentos de Evaluación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.phase_ids.sorted('sequence')" t-as="ph" style="page-break-inside: avoid;">
+                                    <td><strong t-esc="ph.name"/></td>
+                                    <td t-esc="ph.duration_text"/>
+                                    <td t-esc="ph.specific_competencies"/>
+                                    <td><div t-field="ph.activities_html"/></td>
+                                    <td><div t-field="ph.steam_integration_html"/></td>
+                                    <td><div t-field="ph.teacher_role_html"/></td>
+                                    <td><div t-field="ph.student_role_html"/></td>
+                                    <td><div t-field="ph.resources_html"/></td>
+                                    <td><div t-field="ph.evaluation_methods_html"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size: 9px; font-style: italic; margin-top: 6px;">
+                            *Fases del ABP o ABPr<br/>
+                            - Anexar los instrumentos de evaluación de cada fase
+                        </p>
+                    </div>
+            </t>
+        </t>
+    </template>
+</odoo>

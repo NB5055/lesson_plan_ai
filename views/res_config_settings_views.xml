@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.lesson_plan_ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Planes de Clase con IA"
+                     string="Planes de Clase con IA"
+                     name="lesson_plan_ai"
+                     groups="lesson_plan_ai.group_lesson_plan_admin">
+                    <block title="Proveedor de IA" name="lesson_plan_ai_provider">
+                        <setting string="Proveedor activo"
+                                 help="Selecciona qué IA se usará para generar los planes.">
+                            <field name="lesson_plan_ai_provider" widget="radio"/>
+                        </setting>
+                        <setting string="Máx. tokens"
+                                 help="Límite de tokens por respuesta.">
+                            <field name="lesson_plan_max_tokens"/>
+                        </setting>
+                    </block>
+                    <block title="Claude (Anthropic)" name="lesson_plan_ai_anthropic">
+                        <setting string="Anthropic API Key"
+                                 help="Obtén la tuya en console.anthropic.com/settings/keys">
+                            <field name="lesson_plan_anthropic_api_key" password="True"/>
+                        </setting>
+                        <setting string="Modelo Claude">
+                            <field name="lesson_plan_anthropic_model"
+                                   placeholder="claude-sonnet-4-6"/>
+                        </setting>
+                    </block>
+                    <block title="Gemini (Google)" name="lesson_plan_ai_google">
+                        <setting string="Google AI API Key"
+                                 help="Tier gratuito disponible en aistudio.google.com/apikey">
+                            <field name="lesson_plan_google_api_key" password="True"/>
+                        </setting>
+                        <setting string="Modelo Gemini">
+                            <field name="lesson_plan_google_model"
+                                   placeholder="gemini-2.5-flash"/>
+                        </setting>
+                    </block>
+                    <block title="GPT (OpenAI)" name="lesson_plan_ai_openai">
+                        <setting string="OpenAI API Key"
+                                 help="Obtén la tuya en platform.openai.com/api-keys">
+                            <field name="lesson_plan_openai_api_key" password="True"/>
+                        </setting>
+                        <setting string="Modelo GPT">
+                            <field name="lesson_plan_openai_model"
+                                   placeholder="gpt-4o-mini"/>
+                        </setting>
+                    </block>
+                    <block title="Institución" name="lesson_plan_ai_institution">
+                        <setting string="Nombre del centro educativo">
+                            <field name="lesson_plan_institution_name"/>
+                        </setting>
+                        <setting string="Instrucciones globales"
+                                 help="Texto añadido al prompt en todas las generaciones.">
+                            <field name="lesson_plan_global_instructions"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_lesson_plan_settings" model="ir.actions.act_window">
+        <field name="name">Configuración</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'lesson_plan_ai'}</field>
+    </record>
+
+    <menuitem id="menu_lesson_plan_config_settings"
+              name="Ajustes (IA)"
+              parent="menu_lesson_plan_config"
+              action="action_lesson_plan_settings"
+              sequence="99"
+              groups="lesson_plan_ai.group_lesson_plan_admin"/>
+</odoo>

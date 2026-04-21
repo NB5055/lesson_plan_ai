@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="methodology_tradicional" model="lesson.plan.methodology">
+        <field name="name">Clase tradicional</field>
+        <field name="code">tradicional</field>
+        <field name="sequence">10</field>
+        <field name="is_project_based" eval="False"/>
+    </record>
+    <record id="methodology_abp" model="lesson.plan.methodology">
+        <field name="name">Aprendizaje Basado en Proyectos (ABP)</field>
+        <field name="code">abp</field>
+        <field name="sequence">20</field>
+        <field name="is_project_based" eval="True"/>
+    </record>
+    <record id="methodology_abpr" model="lesson.plan.methodology">
+        <field name="name">Aprendizaje Basado en Problemas (ABPr)</field>
+        <field name="code">abpr</field>
+        <field name="sequence">30</field>
+        <field name="is_project_based" eval="True"/>
+    </record>
+    <record id="methodology_indagacion" model="lesson.plan.methodology">
+        <field name="name">Aprendizaje por Indagación</field>
+        <field name="code">indagacion</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="methodology_steam" model="lesson.plan.methodology">
+        <field name="name">STEAM</field>
+        <field name="code">steam</field>
+        <field name="sequence">50</field>
+        <field name="is_project_based" eval="True"/>
+    </record>
+    <record id="methodology_cooperativo" model="lesson.plan.methodology">
+        <field name="name">Aprendizaje Cooperativo</field>
+        <field name="code">cooperativo</field>
+        <field name="sequence">60</field>
+    </record>
+</odoo>

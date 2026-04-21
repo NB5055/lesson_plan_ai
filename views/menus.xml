@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_lesson_plan_root" name="Planes de Clase"
+              sequence="60"/>
+
+    <menuitem id="menu_lesson_plan" name="Planes"
+              parent="menu_lesson_plan_root"
+              action="action_lesson_plan"
+              sequence="10"/>
+
+    <menuitem id="menu_lesson_plan_template" name="Plantillas"
+              parent="menu_lesson_plan_root"
+              action="action_lesson_plan_template"
+              sequence="20"/>
+
+    <menuitem id="menu_lesson_plan_config" name="Configuración"
+              parent="menu_lesson_plan_root"
+              groups="lesson_plan_ai.group_lesson_plan_admin"
+              sequence="90"/>
+
+    <menuitem id="menu_lesson_plan_config_subject" name="Materias"
+              parent="menu_lesson_plan_config"
+              action="action_lesson_plan_subject"
+              sequence="10"/>
+    <menuitem id="menu_lesson_plan_config_level" name="Niveles"
+              parent="menu_lesson_plan_config"
+              action="action_lesson_plan_level"
+              sequence="20"/>
+    <menuitem id="menu_lesson_plan_config_section" name="Secciones"
+              parent="menu_lesson_plan_config"
+              action="action_lesson_plan_section"
+              sequence="30"/>
+    <menuitem id="menu_lesson_plan_config_modality" name="Modalidades"
+              parent="menu_lesson_plan_config"
+              action="action_lesson_plan_modality"
+              sequence="40"/>
+    <menuitem id="menu_lesson_plan_config_methodology" name="Metodologías"
+              parent="menu_lesson_plan_config"
+              action="action_lesson_plan_methodology"
+              sequence="50"/>
+</odoo>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Niveles -->
+    <record id="view_lesson_plan_level_list" model="ir.ui.view">
+        <field name="name">lesson.plan.level.list</field>
+        <field name="model">lesson.plan.level</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="grade_options"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_lesson_plan_level" model="ir.actions.act_window">
+        <field name="name">Niveles educativos</field>
+        <field name="res_model">lesson.plan.level</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Materias -->
+    <record id="view_lesson_plan_subject_list" model="ir.ui.view">
+        <field name="name">lesson.plan.subject.list</field>
+        <field name="model">lesson.plan.subject</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="level_ids" widget="many2many_tags"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lesson_plan_subject_form" model="ir.ui.view">
+        <field name="name">lesson.plan.subject.form</field>
+        <field name="model">lesson.plan.subject</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="level_ids" widget="many2many_tags"/>
+                        <field name="active"/>
+                    </group>
+                    <field name="description" placeholder="Descripción opcional..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_lesson_plan_subject" model="ir.actions.act_window">
+        <field name="name">Materias</field>
+        <field name="res_model">lesson.plan.subject</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Secciones -->
+    <record id="view_lesson_plan_section_list" model="ir.ui.view">
+        <field name="name">lesson.plan.section.list</field>
+        <field name="model">lesson.plan.section</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="default_included" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_lesson_plan_section_form" model="ir.ui.view">
+        <field name="name">lesson.plan.section.form</field>
+        <field name="model">lesson.plan.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="default_included"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Descripción">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <group string="Instrucción para la IA">
+                        <field name="prompt_hint" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_lesson_plan_section" model="ir.actions.act_window">
+        <field name="name">Secciones</field>
+        <field name="res_model">lesson.plan.section</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Modalidades -->
+    <record id="view_lesson_plan_modality_form" model="ir.ui.view">
+        <field name="name">lesson.plan.modality.form</field>
+        <field name="model">lesson.plan.modality</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Menciones">
+                        <field name="mention_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_lesson_plan_modality_list" model="ir.ui.view">
+        <field name="name">lesson.plan.modality.list</field>
+        <field name="model">lesson.plan.modality</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_lesson_plan_modality" model="ir.actions.act_window">
+        <field name="name">Modalidades</field>
+        <field name="res_model">lesson.plan.modality</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Metodologías -->
+    <record id="view_lesson_plan_methodology_list" model="ir.ui.view">
+        <field name="name">lesson.plan.methodology.list</field>
+        <field name="model">lesson.plan.methodology</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_project_based" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_lesson_plan_methodology" model="ir.actions.act_window">
+        <field name="name">Metodologías</field>
+        <field name="res_model">lesson.plan.methodology</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
