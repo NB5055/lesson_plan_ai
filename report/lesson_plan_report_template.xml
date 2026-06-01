@@ -104,81 +104,182 @@
         </t>
     </template>
 
-    <!-- Sub-template: bloque detallado de UNA sesión -->
+    <!-- Sub-template: bloque detallado de UNA sesión (formato MINERD diaria/semanal) -->
     <template id="report_lesson_plan_session_block">
         <style>
-            .ss-block { font-family: Helvetica, Arial, sans-serif; color: #000; font-size: 11px; line-height: 1.4; }
-            .ss-title { border-bottom: 2px solid #2e5aa0; padding-bottom: 4px; margin-bottom: 8px; }
-            .ss-title h3 { margin: 0; color: #1a3a70; font-size: 15px; }
-            .ss-meta { color: #444; font-size: 10px; margin-top: 2px; }
-            .ss-obj { background-color: #f3f7fc; border-left: 3px solid #2e5aa0; padding: 6px 10px; margin: 8px 0 10px 0; }
-            .ss-table { width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed; }
-            .ss-table th, .ss-table td { border: 1px solid #2e5aa0; padding: 6px 8px; vertical-align: top; }
-            .ss-table thead th { background-color: #cfe0f5; font-weight: bold; text-align: center; }
-            .ss-table tbody tr td:first-child { background-color: #eaf1fa; font-weight: bold; width: 14%; color: #1a3a70; }
-            .ss-table tbody tr td { background-color: #ffffff; }
-            .ss-table p { margin: 0 0 4px 0; }
-            .ss-table p:last-child { margin-bottom: 0; }
-            .ss-table ul { padding-left: 14px; margin: 2px 0; }
+            .mn-day { font-family: Helvetica, Arial, sans-serif; color: #000; font-size: 10px; line-height: 1.35; }
+            .mn-day .hdr-center { text-align: center; }
+            .mn-day .hdr-center .h-line { font-weight: bold; font-size: 11px; margin: 0; line-height: 1.4; }
+            .mn-day .hdr-center .h-title { font-weight: bold; font-size: 12px; margin: 2px 0 6px 0; }
+            .mn-day .hdr-fields { margin: 6px 0 8px 0; font-size: 10px; line-height: 1.85; }
+            .mn-day .hdr-fields .row { display: block; }
+            .mn-day .hdr-fields .lbl { font-weight: bold; }
+            .mn-day .hdr-fields .val {
+                display: inline-block;
+                border-bottom: 1px solid #000;
+                min-width: 120px;
+                padding: 0 4px;
+                margin-right: 8px;
+                line-height: 1.3;
+            }
+            .mn-day .hdr-fields .val.long { min-width: 280px; }
+            .mn-day .hdr-fields .val.full { display: block; min-width: 100%; }
+            .mn-day table.day {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                margin-top: 4px;
+                font-size: 9.5px;
+            }
+            .mn-day table.day th, .mn-day table.day td {
+                border: 1px solid #000;
+                padding: 6px 6px;
+                vertical-align: top;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                color: #000;
+            }
+            .mn-day table.day thead th {
+                background-color: #ffffff;
+                font-weight: bold;
+                text-align: center;
+                font-size: 9.5px;
+                line-height: 1.25;
+                padding: 6px 4px;
+            }
+            .mn-day table.day .moment {
+                font-weight: bold;
+                margin-top: 6px;
+                margin-bottom: 2px;
+                color: #000;
+            }
+            .mn-day table.day .moment:first-child { margin-top: 0; }
+            .mn-day table.day p { margin: 0 0 3px 0; }
+            .mn-day table.day p:last-child { margin-bottom: 0; }
+            .mn-day table.day ul { padding-left: 14px; margin: 2px 0 4px 0; }
+            .mn-day table.day li { margin-bottom: 1px; line-height: 1.3; }
+            .mn-day .placeholder { color: #999; font-style: italic; }
         </style>
-        <div class="ss-block">
-            <div class="ss-title">
-                <h3>
-                    Clase N° <span t-esc="s.sequence"/>
-                    <t t-if="s.title"> — <span t-esc="s.title"/></t>
-                </h3>
-                <div class="ss-meta">
-                    <strong>Fecha:</strong> <span t-field="s.date"/>
-                    <t t-if="s.phase_id"> · <strong>Fase:</strong> <span t-esc="s.phase_id.name"/></t>
-                    <t t-if="s.plan_id.subject_id"> · <strong>Materia:</strong> <span t-esc="s.plan_id.subject_id.name"/></t>
-                    <t t-elif="s.plan_id.subject_ids"> · <strong>Asignatura(s):</strong> <span t-esc="', '.join(s.plan_id.subject_ids.mapped('name'))"/></t>
-                    <t t-if="s.plan_id.grade"> · <strong>Grado:</strong> <span t-esc="s.plan_id.grade"/></t>
-                    <t t-if="s.plan_id.duration"> · <strong>Duración:</strong> <span t-esc="s.plan_id.duration"/> min</t>
+        <t t-set="cp" t-value="s.env['ir.config_parameter'].sudo()"/>
+        <t t-set="district" t-value="cp.get_param('lesson_plan_ai.district_name') or 'Distrito Educativo ___'"/>
+        <t t-set="center" t-value="cp.get_param('lesson_plan_ai.institution_name') or 'Nombre del Centro educativo'"/>
+        <t t-set="plan" t-value="s.plan_id"/>
+        <t t-set="subjects" t-value="plan.subject_ids or plan.subject_id"/>
+        <div class="mn-day">
+            <div class="hdr-center">
+                <p class="h-line" t-esc="district"/>
+                <p class="h-line" t-esc="center"/>
+                <p class="h-title">Esquema de planificación diaria y/o semanal</p>
+            </div>
+
+            <div class="hdr-fields">
+                <div class="row">
+                    <span class="lbl">Nivel</span>
+                    <span class="val"><t t-esc="plan.level_id.name or ''"/></span>
+                    <span class="lbl">Ciclo</span>
+                    <span class="val"><t t-esc="plan.cycle or ''"/></span>
+                    <span class="lbl">Grado</span>
+                    <span class="val"><t t-esc="plan.grade or ''"/></span>
+                    <span class="lbl">Sección</span>
+                    <span class="val"><t t-esc="plan.section_letter or ''"/></span>
+                    <span class="lbl">Nombre Docente</span>
+                    <span class="val long"><t t-esc="plan.teacher_id.name or ''"/></span>
+                </div>
+                <div class="row">
+                    <span class="lbl">Nombre de la Secuencia Didáctica</span>
+                    <span class="val long">
+                        <t t-esc="(subjects[:1].name if subjects else '') or plan.name"/>
+                    </span>
+                </div>
+                <div class="row">
+                    <span class="lbl">Competencias fundamentales</span>
+                    <span class="val long">
+                        <t t-if="s.fundamental_competences"><t t-esc="s.fundamental_competences"/></t>
+                    </span>
+                </div>
+                <div class="row">
+                    <span class="lbl">Competencia Específica</span>
+                    <span class="val long">
+                        <t t-if="s.specific_competence"><t t-esc="s.specific_competence"/></t>
+                    </span>
+                </div>
+                <div class="row">
+                    <span class="lbl">Intención pedagógica</span>
+                    <span class="val long">
+                        <t t-esc="s.pedagogical_intent or s.objective or ''"/>
+                    </span>
+                </div>
+                <div class="row">
+                    <span class="lbl">Número de la actividad:</span>
+                    <span class="val"><t t-esc="s.sequence"/><t t-if="s.title"> — <t t-esc="s.title"/></t></span>
+                    <span class="lbl">Semana N°</span>
+                    <span class="val"><t t-esc="s.week_number or ''"/></span>
+                    <span class="lbl">Fecha</span>
+                    <span class="val"><span t-field="s.date"/></span>
+                </div>
+                <div class="row">
+                    <span class="lbl">Estrategia de enseñanza y aprendizaje</span>
+                    <span class="val long">
+                        <t t-esc="s.strategy or (plan.methodology_id.name if plan.methodology_id else '')"/>
+                    </span>
                 </div>
             </div>
-            <div t-if="s.objective" class="ss-obj">
-                <strong>Objetivo:</strong> <span t-esc="s.objective"/>
-            </div>
-            <table class="ss-table">
+
+            <table class="day">
                 <thead>
                     <tr>
-                        <th style="width: 14%;">Momento</th>
-                        <th style="width: 43%;">Actividades del docente</th>
-                        <th style="width: 43%;">Actividades del estudiante</th>
+                        <th style="width: 32%;">Actividades para ser desarrolladas extraídas de la Secuencia Didáctica.</th>
+                        <th style="width: 17%;">Contenidos curriculares a trabajar.</th>
+                        <th style="width: 17%;">Indicadores de logros a evaluar de la SC.</th>
+                        <th style="width: 17%;">Recursos didácticos y tecnológicos para utilizar durante el desarrollo de la clase.</th>
+                        <th style="width: 17%;">Instrumento de evaluación (el docente debe hacer uso de este durante todo el proceso de la clase).</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Inicio</td>
                         <td>
-                            <t t-if="s.inicio_teacher_html"><div t-field="s.inicio_teacher_html"/></t>
-                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                            <p class="moment">INICIO:</p>
+                            <t t-if="s.inicio_teacher_html or s.inicio_student_html">
+                                <t t-if="s.inicio_teacher_html"><div t-field="s.inicio_teacher_html"/></t>
+                                <t t-if="s.inicio_student_html"><div t-field="s.inicio_student_html"/></t>
+                            </t>
+                            <p t-else="" class="placeholder">—</p>
+
+                            <p class="moment">DESARROLLO:</p>
+                            <t t-if="s.desarrollo_teacher_html or s.desarrollo_student_html">
+                                <t t-if="s.desarrollo_teacher_html"><div t-field="s.desarrollo_teacher_html"/></t>
+                                <t t-if="s.desarrollo_student_html"><div t-field="s.desarrollo_student_html"/></t>
+                            </t>
+                            <p t-else="" class="placeholder">—</p>
+
+                            <p class="moment">CIERRE:</p>
+                            <t t-if="s.cierre_teacher_html or s.cierre_student_html">
+                                <t t-if="s.cierre_teacher_html"><div t-field="s.cierre_teacher_html"/></t>
+                                <t t-if="s.cierre_student_html"><div t-field="s.cierre_student_html"/></t>
+                            </t>
+                            <p t-else="" class="placeholder">—</p>
                         </td>
                         <td>
-                            <t t-if="s.inicio_student_html"><div t-field="s.inicio_student_html"/></t>
-                            <span t-else="" style="color:#999;font-style:italic;">—</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Desarrollo</td>
-                        <td>
-                            <t t-if="s.desarrollo_teacher_html"><div t-field="s.desarrollo_teacher_html"/></t>
-                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                            <t t-if="plan.content_conceptual or plan.content_procedural or plan.content_attitudinal">
+                                <p t-if="plan.content_conceptual"><strong>Conceptual:</strong> <span t-esc="plan.content_conceptual"/></p>
+                                <p t-if="plan.content_procedural"><strong>Procedimental:</strong> <span t-esc="plan.content_procedural"/></p>
+                                <p t-if="plan.content_attitudinal"><strong>Actitudinal:</strong> <span t-esc="plan.content_attitudinal"/></p>
+                            </t>
+                            <p t-else="" class="placeholder">—</p>
                         </td>
                         <td>
-                            <t t-if="s.desarrollo_student_html"><div t-field="s.desarrollo_student_html"/></t>
-                            <span t-else="" style="color:#999;font-style:italic;">—</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Cierre</td>
-                        <td>
-                            <t t-if="s.cierre_teacher_html"><div t-field="s.cierre_teacher_html"/></t>
-                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                            <t t-if="s.indicators_html"><div t-field="s.indicators_html"/></t>
+                            <p t-else="" class="placeholder">—</p>
                         </td>
                         <td>
-                            <t t-if="s.cierre_student_html"><div t-field="s.cierre_student_html"/></t>
-                            <span t-else="" style="color:#999;font-style:italic;">—</span>
+                            <t t-if="s.resources_html"><div t-field="s.resources_html"/></t>
+                            <t t-elif="s.phase_id and s.phase_id.resources_html"><div t-field="s.phase_id.resources_html"/></t>
+                            <p t-else="" class="placeholder">—</p>
+                        </td>
+                        <td>
+                            <t t-if="s.evaluation_html"><div t-field="s.evaluation_html"/></t>
+                            <t t-elif="s.phase_id and s.phase_id.evaluation_methods_html"><div t-field="s.phase_id.evaluation_methods_html"/></t>
+                            <p t-else="" class="placeholder">—</p>
                         </td>
                     </tr>
                 </tbody>

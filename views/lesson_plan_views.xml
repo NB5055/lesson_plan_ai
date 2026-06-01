@@ -53,6 +53,8 @@
                                    invisible="plan_type != 'unit'"/>
                             <field name="level_id" options="{'no_create': True}"/>
                             <field name="grade" placeholder="Ej: 5to (o '5to y 6to')"/>
+                            <field name="cycle" placeholder="Ej: Primer Ciclo"/>
+                            <field name="section_letter" placeholder="Ej: A"/>
                             <field name="duration" string="Duración por clase (min)"/>
                         </group>
                         <group>
@@ -209,13 +211,28 @@
                                                 <field name="sequence"/>
                                                 <field name="date"/>
                                                 <field name="title"/>
+                                                <field name="week_number" readonly="1"/>
                                             </group>
                                             <group>
+                                                <field name="strategy"/>
                                                 <field name="generated_at" readonly="1"/>
                                             </group>
                                         </group>
-                                        <group string="Objetivo específico">
-                                            <field name="objective" nolabel="1"/>
+                                        <group>
+                                            <group string="Competencias fundamentales">
+                                                <field name="fundamental_competences" nolabel="1"/>
+                                            </group>
+                                            <group string="Competencia específica">
+                                                <field name="specific_competence" nolabel="1"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <group string="Intención pedagógica">
+                                                <field name="pedagogical_intent" nolabel="1"/>
+                                            </group>
+                                            <group string="Objetivo específico">
+                                                <field name="objective" nolabel="1"/>
+                                            </group>
                                         </group>
                                         <notebook>
                                             <page string="Inicio" name="sess_inicio">
@@ -247,6 +264,15 @@
                                                         <field name="cierre_student_html" nolabel="1"/>
                                                     </group>
                                                 </group>
+                                            </page>
+                                            <page string="Indicadores de logros" name="sess_indicators">
+                                                <field name="indicators_html" nolabel="1"/>
+                                            </page>
+                                            <page string="Recursos didácticos" name="sess_resources">
+                                                <field name="resources_html" nolabel="1"/>
+                                            </page>
+                                            <page string="Instrumento de evaluación" name="sess_evaluation">
+                                                <field name="evaluation_html" nolabel="1"/>
                                             </page>
                                         </notebook>
                                     </sheet>

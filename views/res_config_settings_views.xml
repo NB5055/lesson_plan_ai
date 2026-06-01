@@ -51,6 +51,10 @@
                         </setting>
                     </block>
                     <block title="Institución" name="lesson_plan_ai_institution">
+                        <setting string="Distrito Educativo"
+                                 help="Aparece en el encabezado del PDF (ej. 'Distrito Educativo 15.05').">
+                            <field name="lesson_plan_district_name"/>
+                        </setting>
                         <setting string="Nombre del centro educativo">
                             <field name="lesson_plan_institution_name"/>
                         </setting>

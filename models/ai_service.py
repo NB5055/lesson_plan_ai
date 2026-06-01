@@ -273,10 +273,16 @@ class AIService(models.AbstractModel):
         return (
             "Eres un asistente pedagógico experto en el currículo del MINERD "
             "(República Dominicana). Tu tarea es distribuir un tema en N sesiones "
-            "de clase, siguiendo el formato estándar del diseño curricular dominicano: "
-            "cada sesión tiene tres momentos (Inicio, Desarrollo, Cierre) y, en cada "
-            "momento, se describen en paralelo las actividades del docente y las "
-            "actividades del estudiante.\n\n"
+            "de clase, siguiendo el formato oficial del Esquema de Planificación "
+            "Diaria/Semanal del MINERD. Cada sesión tiene:\n"
+            "- Tres momentos: Inicio, Desarrollo, Cierre (con actividades de docente "
+            "y estudiante en paralelo).\n"
+            "- Competencias fundamentales y específica trabajadas.\n"
+            "- Intención pedagógica clara.\n"
+            "- Estrategia de enseñanza y aprendizaje.\n"
+            "- Indicadores de logros a evaluar de la Secuencia Didáctica.\n"
+            "- Recursos didácticos y tecnológicos.\n"
+            "- Instrumento de evaluación (rúbrica, lista de cotejo, escala, etc.).\n\n"
             "Reglas pedagógicas:\n"
             "- Cada sesión debe construir sobre la anterior (progresión lógica).\n"
             "- Respeta la duración indicada por sesión.\n"
@@ -285,12 +291,15 @@ class AIService(models.AbstractModel):
             "- Desarrollo: construcción del aprendizaje; el docente media y el "
             "estudiante es protagonista activo.\n"
             "- Cierre: síntesis, evaluación y conexión con la próxima sesión.\n"
-            "- Redacta las actividades del docente con verbos en tercera persona "
-            "(presenta, modela, pregunta, monitorea, retroalimenta...).\n"
-            "- Redacta las actividades del estudiante con verbos en tercera persona "
-            "(observa, responde, investiga, colabora, expone...).\n"
-            "- Las actividades del docente y las del estudiante de un mismo momento "
-            "deben ser complementarias (lo que uno hace induce lo que hace el otro).\n"
+            "- Verbos en tercera persona, complementarios entre docente y estudiante.\n"
+            "- Indicadores: redactados como conducta observable (3ra persona: "
+            "'Identifica...', 'Explica...', 'Aplica...').\n"
+            "- Recursos: lista breve, concreta y disponible (textos, materiales, "
+            "TIC, manipulativos).\n"
+            "- Instrumento de evaluación: nombra el tipo (lista de cotejo, rúbrica, "
+            "escala estimativa, registro anecdótico) y los criterios principales.\n"
+            "- Estrategia: nombre breve (ej. 'Aprendizaje cooperativo', "
+            "'Indagación guiada', 'Resolución de problemas').\n"
             "- Contextualiza al entorno dominicano cuando sea pertinente.\n\n"
             "Formato de salida OBLIGATORIO (JSON, sin markdown, sin texto adicional):\n"
             "{\n"
@@ -299,15 +308,28 @@ class AIService(models.AbstractModel):
             '      "sequence": 1,\n'
             '      "title": "...",\n'
             '      "objective": "...",\n'
+            '      "fundamental_competences": "...",\n'
+            '      "specific_competence": "...",\n'
+            '      "pedagogical_intent": "...",\n'
+            '      "strategy": "...",\n'
             '      "inicio_teacher_html": "...",\n'
             '      "inicio_student_html": "...",\n'
             '      "desarrollo_teacher_html": "...",\n'
             '      "desarrollo_student_html": "...",\n'
             '      "cierre_teacher_html": "...",\n'
-            '      "cierre_student_html": "..."\n'
+            '      "cierre_student_html": "...",\n'
+            '      "indicators_html": "...",\n'
+            '      "resources_html": "...",\n'
+            '      "evaluation_html": "..."\n'
             "    }\n"
             "  ]\n"
             "}\n\n"
+            "Notas sobre los campos:\n"
+            "- fundamental_competences, specific_competence, pedagogical_intent: "
+            "texto plano (no HTML), corto (1-3 líneas).\n"
+            "- strategy: una sola línea con el nombre de la estrategia.\n"
+            "- indicators_html, resources_html, evaluation_html: HTML simple con "
+            "<ul><li>...</li></ul> de 2-4 ítems máximo.\n\n"
             "Reglas del HTML en los campos *_html:\n"
             "- Usa únicamente <p>, <ul>, <li>, <strong>, <em>.\n"
             "- PROHIBIDO usar atributos HTML (nada de class, style, href, id).\n"
@@ -398,9 +420,11 @@ class AIService(models.AbstractModel):
 
         lines.append(
             "\nRecuerda: devuelve un único JSON con una lista 'sessions' de exactamente "
-            f"{len(sorted_sessions)} elementos, cada uno con sequence, title, objective, "
-            "inicio_teacher_html, inicio_student_html, desarrollo_teacher_html, "
-            "desarrollo_student_html, cierre_teacher_html y cierre_student_html."
+            f"{len(sorted_sessions)} elementos. Cada sesión debe incluir TODOS los campos: "
+            "sequence, title, objective, fundamental_competences, specific_competence, "
+            "pedagogical_intent, strategy, inicio_teacher_html, inicio_student_html, "
+            "desarrollo_teacher_html, desarrollo_student_html, cierre_teacher_html, "
+            "cierre_student_html, indicators_html, resources_html, evaluation_html."
         )
         return "\n".join(lines)
 
@@ -449,12 +473,19 @@ class AIService(models.AbstractModel):
                 "sequence": seq,
                 "title": item.get("title") or "",
                 "objective": item.get("objective") or "",
+                "fundamental_competences": item.get("fundamental_competences") or "",
+                "specific_competence": item.get("specific_competence") or "",
+                "pedagogical_intent": item.get("pedagogical_intent") or "",
+                "strategy": item.get("strategy") or "",
                 "inicio_teacher_html": item.get("inicio_teacher_html") or "",
                 "inicio_student_html": item.get("inicio_student_html") or "",
                 "desarrollo_teacher_html": item.get("desarrollo_teacher_html") or "",
                 "desarrollo_student_html": item.get("desarrollo_student_html") or "",
                 "cierre_teacher_html": item.get("cierre_teacher_html") or "",
                 "cierre_student_html": item.get("cierre_student_html") or "",
+                "indicators_html": item.get("indicators_html") or "",
+                "resources_html": item.get("resources_html") or "",
+                "evaluation_html": item.get("evaluation_html") or "",
             })
         return result, f"provider={provider} model={model} {usage_info} sessions={len(result)}"
 

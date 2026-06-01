@@ -54,6 +54,11 @@ class ResConfigSettings(models.TransientModel):
         string="Nombre de la institución",
         config_parameter="lesson_plan_ai.institution_name",
     )
+    lesson_plan_district_name = fields.Char(
+        string="Distrito Educativo",
+        config_parameter="lesson_plan_ai.district_name",
+        help="Identificador del distrito (ej. 'Distrito Educativo 15.05'). Aparece en el encabezado del PDF.",
+    )
     lesson_plan_global_instructions = fields.Char(
         string="Instrucciones globales",
         config_parameter="lesson_plan_ai.global_instructions",

@@ -24,7 +24,7 @@ def _fix_mojibake(value):
 
 MOJIBAKE_FIELDS = {
     "lesson.plan": [
-        "name", "topic", "grade", "notes",
+        "name", "topic", "grade", "notes", "cycle", "section_letter",
         "content_conceptual", "content_procedural", "content_attitudinal",
         "final_product", "rae", "competence_elements",
         "problem_to_solve", "challenge_question",
@@ -36,10 +36,12 @@ MOJIBAKE_FIELDS = {
         "resources_html", "evaluation_methods_html",
     ],
     "lesson.plan.session": [
-        "title", "objective",
+        "title", "objective", "strategy",
+        "fundamental_competences", "specific_competence", "pedagogical_intent",
         "inicio_teacher_html", "inicio_student_html",
         "desarrollo_teacher_html", "desarrollo_student_html",
         "cierre_teacher_html", "cierre_student_html",
+        "indicators_html", "resources_html", "evaluation_html",
     ],
     "lesson.plan.section.line": ["content_html"],
 }
@@ -107,6 +109,11 @@ class LessonPlan(models.Model):
         tracking=True,
     )
     grade = fields.Char(string="Grado", tracking=True)
+    cycle = fields.Char(string="Ciclo", help="Ciclo del nivel (ej. 'Primer Ciclo', 'Segundo Ciclo').")
+    section_letter = fields.Char(
+        string="Sección",
+        help="Sección del grado (ej. 'A', 'B', 'C').",
+    )
     duration = fields.Integer(
         string="Duración (min)",
         default=45,
@@ -422,12 +429,19 @@ class LessonPlan(models.Model):
             session.write({
                 "title": data.get("title") or "",
                 "objective": data.get("objective") or "",
+                "fundamental_competences": data.get("fundamental_competences") or "",
+                "specific_competence": data.get("specific_competence") or "",
+                "pedagogical_intent": data.get("pedagogical_intent") or "",
+                "strategy": data.get("strategy") or "",
                 "inicio_teacher_html": data.get("inicio_teacher_html") or "",
                 "inicio_student_html": data.get("inicio_student_html") or "",
                 "desarrollo_teacher_html": data.get("desarrollo_teacher_html") or "",
                 "desarrollo_student_html": data.get("desarrollo_student_html") or "",
                 "cierre_teacher_html": data.get("cierre_teacher_html") or "",
                 "cierre_student_html": data.get("cierre_student_html") or "",
+                "indicators_html": data.get("indicators_html") or "",
+                "resources_html": data.get("resources_html") or "",
+                "evaluation_html": data.get("evaluation_html") or "",
                 "generated_at": now,
             })
 
