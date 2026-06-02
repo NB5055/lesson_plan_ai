@@ -1,5 +1,3 @@
-from . import lesson_plan_level
-from . import lesson_plan_subject
 from . import lesson_plan_section
 from . import lesson_plan_modality
 from . import lesson_plan_template

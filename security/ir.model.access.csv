@@ -1,8 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_lesson_plan_level_teacher,lesson.plan.level.teacher,model_lesson_plan_level,group_lesson_plan_teacher,1,0,0,0
-access_lesson_plan_level_admin,lesson.plan.level.admin,model_lesson_plan_level,group_lesson_plan_admin,1,1,1,1
-access_lesson_plan_subject_teacher,lesson.plan.subject.teacher,model_lesson_plan_subject,group_lesson_plan_teacher,1,0,0,0
-access_lesson_plan_subject_admin,lesson.plan.subject.admin,model_lesson_plan_subject,group_lesson_plan_admin,1,1,1,1
 access_lesson_plan_section_teacher,lesson.plan.section.teacher,model_lesson_plan_section,group_lesson_plan_teacher,1,0,0,0
 access_lesson_plan_section_admin,lesson.plan.section.admin,model_lesson_plan_section,group_lesson_plan_admin,1,1,1,1
 access_lesson_plan_template_teacher,lesson.plan.template.teacher,model_lesson_plan_template,group_lesson_plan_teacher,1,1,1,0

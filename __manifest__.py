@@ -6,10 +6,11 @@
     "author": "Indexa",
     "category": "Education",
     "license": "LGPL-3",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "depends": [
         "base",
         "mail",
+        "school_base",
     ],
     "external_dependencies": {
         "python": [],
@@ -18,8 +19,6 @@
         "security/res_groups.xml",
         "security/ir.model.access.csv",
         "security/ir_rule.xml",
-        "data/lesson_plan_level_data.xml",
-        "data/lesson_plan_subject_data.xml",
         "data/lesson_plan_section_data.xml",
         "data/lesson_plan_modality_data.xml",
         "data/lesson_plan_methodology_data.xml",
