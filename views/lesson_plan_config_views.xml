@@ -2,8 +2,8 @@
 <odoo>
     <!-- Niveles -->
     <record id="view_lesson_plan_level_list" model="ir.ui.view">
-        <field name="name">lesson.plan.level.list</field>
-        <field name="model">lesson.plan.level</field>
+        <field name="name">school.level.list</field>
+        <field name="model">school.level</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
@@ -16,14 +16,14 @@
     </record>
     <record id="action_lesson_plan_level" model="ir.actions.act_window">
         <field name="name">Niveles educativos</field>
-        <field name="res_model">lesson.plan.level</field>
+        <field name="res_model">school.level</field>
         <field name="view_mode">list</field>
     </record>
 
     <!-- Materias -->
     <record id="view_lesson_plan_subject_list" model="ir.ui.view">
-        <field name="name">lesson.plan.subject.list</field>
-        <field name="model">lesson.plan.subject</field>
+        <field name="name">school.subject.list</field>
+        <field name="model">school.subject</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
@@ -35,8 +35,8 @@
         </field>
     </record>
     <record id="view_lesson_plan_subject_form" model="ir.ui.view">
-        <field name="name">lesson.plan.subject.form</field>
-        <field name="model">lesson.plan.subject</field>
+        <field name="name">school.subject.form</field>
+        <field name="model">school.subject</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
@@ -54,7 +54,7 @@
     </record>
     <record id="action_lesson_plan_subject" model="ir.actions.act_window">
         <field name="name">Materias</field>
-        <field name="res_model">lesson.plan.subject</field>
+        <field name="res_model">school.subject</field>
         <field name="view_mode">list,form</field>
     </record>
 

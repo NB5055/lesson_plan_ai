@@ -77,12 +77,12 @@ class LessonPlan(models.Model):
         tracking=True,
     )
     subject_id = fields.Many2one(
-        "lesson.plan.subject",
+        "school.subject",
         string="Materia",
         tracking=True,
     )
     subject_ids = fields.Many2many(
-        "lesson.plan.subject",
+        "school.subject",
         string="Asignatura(s)",
         help="En modo Unidad puede haber múltiples asignaturas.",
     )
@@ -103,7 +103,7 @@ class LessonPlan(models.Model):
         tracking=True,
     )
     level_id = fields.Many2one(
-        "lesson.plan.level",
+        "school.level",
         string="Nivel",
         required=True,
         tracking=True,

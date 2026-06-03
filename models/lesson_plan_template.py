@@ -7,8 +7,8 @@ class LessonPlanTemplate(models.Model):
     _order = "name"
 
     name = fields.Char(required=True)
-    subject_id = fields.Many2one("lesson.plan.subject", string="Materia")
-    level_id = fields.Many2one("lesson.plan.level", string="Nivel")
+    subject_id = fields.Many2one("school.subject", string="Materia")
+    level_id = fields.Many2one("school.level", string="Nivel")
     grade = fields.Char(string="Grado")
     duration = fields.Integer(string="Duración (min)", default=45)
     section_ids = fields.Many2many(
